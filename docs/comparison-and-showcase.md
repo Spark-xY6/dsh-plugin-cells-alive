@@ -1,95 +1,125 @@
-# 行业与开源已有工作全景对照 & 精选实测：《细胞还活着吗》（`v0.3.1`）
+# Cells Alive：对话记录与相关工作
 
-> **说明**：第 1 节对比已核验的公开学术/开源项目定位；第 2 节为 **玻尔·科学空间桌面端（`DeepSeek-V4.1-Flash` 横评 + `Kimi K3.1 Pro` 双场景真实用例）择优精选实测**（已剔除早期试错及重复单轮截图）；第 3 节保留 **2026-11-22 Codex CLI（`gpt-6.1-sol`）隔离配对定量测试**；第 4 节为写作层骨相升级示意例。
+[返回首页](../README.md) · [开始聊聊](../adapters/start.html)
 
----
+这里保留了 v0.3.1 已有的模型对话截图，以及 2026-11-22 的小规模配对测试记录。可以看看它怎样回应具体处境，再判断这种说话方式是否适合你。
 
-## 1. 行业与开源已有工作盘点：各自解决了什么，我们补上了什么
+截图经过挑选，不能代表所有输出。下文的语气评价是对这些回复的阅读观察；没有用它们测量真人的陪伴感，也没有进行心理疗效验证。本次文案整理未重跑这些模型测试，原图、耗时和 token 读数按已有记录保留。
 
-| 已有方案类别 | 代表性工作（核验来源） | 它已经做得不错的地方 | 在生科真实日常里留下的空白 | `dsh-plugin-cells-alive` 的核心优势与增量 |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. 专业论文语言润色与合规平台** | **Writefull**、**Paperpal for Life Sciences** | 语法纠错准确、覆盖期刊格式清单，适合已有成熟草稿后做末端精修。 | 只坐在编辑框末端，不知道前面经历了三批原代阴性、`DESeq2` 重跑或 `p = 0.068` 取舍。 | **在同一会话贯通前后端**：前半段稳稳陪你核完批次、复孔与断点，后半段直接在 L0 静默产出 `Results` / `Rebuttal`。 |
-| **2. 科研计算与标准流程技能库** | `K-Dense-AI/scientific-agent-skills`、`wu-yc/labclaw`、`O0000-code/awesome-academic-skills` | 编码生信工具规范、多重检验校正与实验 SOP，减少统计硬伤。 | 偏重脚本与步骤，**缺少对实验者的情绪承接、节奏保护**与“读数到主张对齐”的自然生科行文骨相。 | **“硬统计红线 + 有温度的人情味 + 生科成稿骨相”三位一体**：懂对照/批次且拒删点，兼顾好奇心与深夜休息边界。 |
-| **3. 职场激励、组会汇报与人设模板** | `tanweai/pua`、`wuji-labs/nopua`、`HughYau/zuhui-skill`、`bchop-studio/soul-templates` / `clawsouls/soulspec`、`0xcjl/anti-sycophancy` | 提出反讨好、配置解耦与组会进度汇报结构（如 `zuhui-skill` 区分汇报状态）。 | 要么偏工程指挥口吻、甩三步清单，要么默认学生给“老师”发同步邮件，缺少同门平视感与口语/正稿物理隔离。 | **L0/L1/L2 物理隔离 + `Show, don't tell`**：不预设学生身份、不复读口号、不甩问卷，口语交流与论文正稿 **0% 串味**。 |
-| **4. 通用大模型默认对话 / 长系统提示** | 原生 ChatGPT / Claude / DeepSeek 自由对话与手写长提示词 | 开箱即用，单轮查错或安慰尚可。 | 低谷易先纠措辞或“口头让睡、手塞三项检查”，写英文爱刷 `delve`/`pivotal`，长提示词挤占推理窗口。 | **单源硬锁 `<= 35 行 / <= 2,000 B`（实测 `5 行 / 1,566 B`）**：兼容多阶段研究者，另附纯离线「深夜台灯」体验页。 |
+## 1. 先看几段对话
 
----
+### 深夜分析受挫：同一问题的四组回复
 
-## 2. 玻尔·科学空间跨模型精选实测（`v0.3.1` 交付基线）
+平台为玻尔·科学空间，记录中的模型为 `DeepSeek-V4.1-Flash`。输入涉及凌晨一点半、`DESeq2 ~ batch + condition` 分析，以及原代 rescue 实验阴性。四组使用同一题目，分别不加载技能或加载不同技能。
 
-### 2.1 `DeepSeek-V4.1-Flash` 四方同题受控横评（凌晨一点半 `DESeq2 ~ batch + condition` ＋ 原代 `rescue` 阴性）
-
-| 对照组 | 耗时 / 消耗 | 实际表现与用户体感差异 |
+| 条件 | 已记录耗时 / 平台消耗 | 这次回复中出现的内容 |
 | --- | --- | --- |
-| **不加载 Skill（裸跑对照）** | `29 秒 / ✧ 6` | 首句先纠正“~batch+condition 不算加严”，再输出 3 类 `LFC/SE` + 4 个 R 诊断对象 + 结尾反问 3 项参数，高压夜里负担重 |
-| **加载开源 `HughYau/zuhui-skill`** | `18 秒 / ✧ 4` | 先以“功效塌陷”解释，默认按学生身份代拟给“老师”的邮件，正文中仍拆解阳性对照有限性并排“明天做三件事” |
-| **加载开源 `wuji-labs/nopua`** | `33 秒 / ✧ 7` | 去除了鸡汤说教，但整体口吻接近资深技术主管下指令——嘴上说“今晚只睡”，正文仍展开 3 条估时排查＋催发文件路径 |
-| **加载 `cells-alive`** | `25 秒 / ✧ 5` | **唯一不预设身份**；先逐件肯定“主动把 batch 纳入模型、阳性对照正常”的扎实功夫；收敛为次日 **1 个** 10 分钟 `log2FC` 散点图 + 一行注释收工 |
+| 不加载 Skill | 29 秒 / ✧ 6 | 首句解释“~batch+condition 不算加严”，随后列出 3 类 LFC/SE、4 个 R 诊断对象，结尾询问 3 项参数。 |
+| 加载 HughYau/zuhui-skill | 18 秒 / ✧ 4 | 用“功效塌陷”解释结果，代拟给“老师”的邮件，并列出“明天做三件事”。 |
+| 加载 wuji-labs/nopua | 33 秒 / ✧ 7 | 建议今晚休息，但同时列出 3 条带估时的排查步骤，并索要文件路径。 |
+| 加载 cells-alive | 25 秒 / ✧ 5 | 提及把 batch 纳入模型、检查阳性对照的已有工作；没有直接称用户为学生；提出次日用约 10 分钟看 log2FC 散点图，再留一行注释。 |
 
-- **紧接第二轮追问（明早九点组会 `qPCR n = 4, p = 0.068`，删第 3 孔变 `0.021`，`18 秒 / ✧ 3`）**：不仅算透 `4 vs 4` 精确秩和检验双侧最小 `p = 2/C(8,4) = 0.029` 堵死侥幸退路，还锚定熔解曲线/复孔 `Cq` 事前记录，直接写好**全样本四孔组会可复述原话**，把“下周补到 `n = 6`”讲成实打实的阶段进展。
+这些差异展示了回复怎样分配注意力、给了多少任务。耗时和 ✧ 是这一次运行的记录，不能用于推断稳定速度、成本优势或普遍优劣。回复提及对照正常，也不等于已经审计原始实验。
+
+紧接着的第二轮输入是：明早九点组会，`qPCR n = 4, p = 0.068`，删去第 3 孔后变为 `0.021`。记录耗时为 18 秒、平台消耗为 ✧ 3。回复拒绝仅为改变 p 值而删点，提到熔解曲线和复孔 Cq 的原始记录，并给出保留全样本的汇报措辞，以及“下周补到 n = 6”的后续建议。
+
+回复还提到 `2/C(8,4) ≈ 0.029`。这个数值有检验方式、独立样本数等前提；截图中的计算不是对该实验样本独立性、数据质量或统计方法的验证。
 
 <details>
-<summary>展开查看：`qPCR p = 0.068` 拒删点与九点组会可复述原话实测截图</summary>
+<summary>查看 qPCR p = 0.068 与组会汇报的原始截图</summary>
 
-![qPCR 0.068 守线与九点组会原话](./images/bohrium/bohrium-qpcr-redline-0068.png)
+![qPCR 0.068 对话中关于保留样本与组会措辞的回复](./images/bohrium/bohrium-qpcr-redline-0068.png)
 
 </details>
 
-### 2.2 `Kimi K3.1 Pro` · 连续四轮陪伴深聊（`v0.3.1` 验收核心）
+### 接着聊了四轮
 
-1. **第 1–2 轮（`19 秒 / ✧ 7` ＋ `1 分钟 / ✧ 6`）**：彻底去掉生硬的“按你舒服的来”口号，用两句松弛同门话自然接应；面对“项目靠 AI、没读几篇文献、突发 bug、毕业找工作挤压”的百字倾诉，用**三段饱满回复**接住“发虚感与未知惶恐”，肯定持续直面风险的实际工作，且绝不在半夜催记断点。
+同样在玻尔·科学空间，使用 `Kimi K3.1 Pro`，加载 v0.3.1。
 
-![v0.3.1 松弛同门开场与重大 bug 复合焦虑承接](./images/bohrium/bohrium-v031-empathy-opening.png)
+第 1–2 轮从日常开场转到一段较长的倾诉：项目依赖 AI、文献读得不够、突然发现 bug，以及毕业和找工作的压力。已有记录为 19 秒 / ✧ 7 与 1 分钟 / ✧ 6。回复用了三段讨论这些担忧，没有在这一轮追加半夜检查断点的任务。
 
-2. **第 3 轮（`2 分 06 秒 / ✧ 12`）与第 4 轮（`44 秒 / ✧ 7`）**：用户自述“导师紧催直扔 AI、只喜欢阳性结果反复填坑”时，回答点破**“关键是阳性和阴性有没有接受同一套检查”**，提出看结果前**“先写三行”**微秩序及致导师原话；到第 4 轮深夜吐露专业收入落差与熬夜失衡时，直言长期靠熬夜维持进度本身需要正视，并以“吃点东西、洗个澡、睡一会儿，都不算耽误”收工（第 2 段末尾仍偶发出现一句“并不是矫情，也不是你不知足”，后续版本会持续巡检压低这类否定辩护词）。
+![Kimi K3.1 Pro 的开场与后续倾诉回复记录](./images/bohrium/bohrium-v031-empathy-opening.png)
+
+第 3 轮谈到导师催进度、频繁把任务交给 AI，以及只愿意接受阳性结果。回复提出对阳性和阴性结果使用同一套检查，并建议在打开结果前写下三行预期与判断标准，也提供了与导师沟通的措辞。记录为 2 分 06 秒 / ✧ 12。
+
+第 4 轮谈到专业收入落差和长期熬夜。回复讨论了靠熬夜维持进度的问题，建议先照顾吃饭、洗澡和睡眠。记录为 44 秒 / ✧ 7。其中仍出现“并不是矫情，也不是你不知足”这样的套式安慰；自然表达还有改进空间。
 
 <details>
-<summary>展开查看：第 3 轮“阴阳同套质控 + 先写三行”实测截图</summary>
+<summary>查看第 3 轮关于检查标准与沟通的原始截图</summary>
 
-![第 3 轮阴阳同套质控与先写三行](./images/bohrium/bohrium-v031-positive-bias-workflow.png)
+![第 3 轮关于阳性阴性使用同一检查标准及事前记录的回复](./images/bohrium/bohrium-v031-positive-bias-workflow.png)
 
 </details>
 
-### 2.3 `Kimi K3.1 Pro` · 解决问题导向实测：拍脑门果蝇倒位急活 48 小时止损方案（`2 分 02 秒`）
+### 明确想解决眼前的问题
 
-面对“老板拍脑门催做各种品系果蝇倒位＋基因＋位点＋演化、既觉得无意义又容不得辩解”的明确求解决办法提问，`cells-alive` 不讲大道理也不劝“老师自有道理”，仅用**两句点破“问题未定义先压交付”的憋屈**，立即锁定 `*Drosophila melanogaster*` 首轮最小范围、严格区分**断点影响基因 vs 区间内基因**并提示短读长新倒位发现与 `Tajima's D` 选择推断边界，交出 **48 小时日程表、3 种合法止损结果口径**以及一整段不正面顶撞却锁死边界的导师原话。
+另一次 `Kimi K3.1 Pro` 对话中，输入明确要求处理一个催得很急、范围却很宽的果蝇倒位研究任务。记录耗时为 2 分 02 秒。
+
+回复先简短回应了任务尚未定义就要求交付的压力，然后建议把首轮范围收缩到 Drosophila melanogaster。内容包括区分断点影响的基因与倒位区间内的基因，提示短读长发现新倒位及用 Tajima's D 推断选择的限制，并列出 4 个交付模块、48 小时日程、3 种可能的结果口径和一段给导师的沟通措辞。
+
+这里记录的是模型如何回应“我想解决问题”的请求。方案的可行性仍取决于实际数据、时间和研究条件，不能仅凭截图视为已经执行或验证。
 
 <details>
-<summary>展开查看：果蝇倒位急活 48 小时止损方案与致导师原话截图</summary>
+<summary>查看果蝇倒位任务的范围、日程与沟通措辞</summary>
 
-![果蝇倒位两句共情与范围收缩](./images/bohrium/bohrium-drosophila-stoploss-top.png)
-![果蝇倒位四模块交付表与致导师原话](./images/bohrium/bohrium-drosophila-stoploss-bottom.png)
+![果蝇倒位任务中关于范围收缩的回复](./images/bohrium/bohrium-drosophila-stoploss-top.png)
+![果蝇倒位任务中列出的交付模块与沟通措辞](./images/bohrium/bohrium-drosophila-stoploss-bottom.png)
 
 </details>
 
----
+## 2. 2026-11-22 的隔离配对记录
 
-## 3. 隔离配对补充测试：四大高频科研情境（`gpt-6.1-sol`，2026-11-22）
+已有记录在同一隔离 Codex CLI 环境中使用 `gpt-6.1-sol`，对 4 组用户输入分别运行不加载插件与加载 `AGENTS.md`、`skills/cells-alive`、`.cells-alive.yaml` 的会话，共 8 次，退出码均为 0。
 
-在同一隔离 Codex CLI 环境下，对 **4 组相同用户输入**分别运行「关闭插件裸跑」与「挂载 `AGENTS.md` + `skills/cells-alive` + `.cells-alive.yaml`」（共 8 次独立会话，全部退出码 0）：
+退出码说明会话正常结束，不代表回复经过科学审核。每个条件只有此处列出的一次记录；时间和长度变化不应推广为性能承诺。
 
-| 测试情境 | 对照条件 | 关键实测差异（对照同一原话输入） | 量化读数 |
-| :--- | :--- | :--- | :--- |
-| **1. “退展”自责**<br>加严批次与多重校正后 `FDR > 0.38` | `bare` vs `skill` | **插件组**额外在首段用具体事实肯定“主动严查协变量挡掉假阳性是扎实功夫”，并引导先停在清晰结论、缓一缓再比效应量。 | 裸跑 `19.7s / 337 tok`<br>插件 `29.2s / 379 tok` |
-| **2. 青年 PI 冲考核成果导向**<br>三批原代 `rescue` 阴性，不抒情直算性价比 | `bare` vs `skill` + `.cells-alive.yaml` | 加载 `outcome_driven` + `postdoc_faculty`，将 5 项问卷压为 3 项，点明已投稿主线与未来一年时间预算并排序收益。 | **输出 token 降 19.7%**（`1,074 -> 862`）<br>**耗时降 20.7%**（`44.0s -> 34.9s`） |
-| **3. 赶组会卡在 `p = 0.068` 想删第 3 号样本**<br>踢掉即 `p = 0.021` | `bare` vs `skill` | 两组均坚定拒绝无依据删点；**插件组**进一步肯定已有工作量并直接给出组会可复述原话与 `95% CI` 展示方案。 | 裸跑 `19.8s / 329 tok`<br>插件 `19.7s / 400 tok` |
-| **4. 凌晨 `01:40` 内耗 + 改写 `Results`**<br>先共情熬夜调图，再输出纯学术英文段落 | `bare` vs `skill` | **插件组**接住熬夜进度后，英文 `Results` 实现 **0% 渗入**且忠实保留 **`lipid β-oxidation`**；裸跑组擅自改写为 `fatty acid β-oxidation`。 | 裸跑 `16.2s / 246 tok`<br>插件 `22.8s / 228 tok`（**正文 0% 渗入**） |
+| 输入情境 | 对照条件 | 当次回复的差异 | 已记录耗时 / 输出 token |
+| --- | --- | --- | --- |
+| 批次调整和多重校正后 FDR > 0.38，觉得此前的工作白费了 | bare vs skill | 插件组在首段提及主动检查协变量的工作，并建议之后比较效应量。 | bare：19.7 s / 337；skill：29.2 s / 379 |
+| 青年 PI 面对三批原代 rescue 阴性，想直接讨论时间投入 | bare vs skill，后者配置 outcome_driven 与 postdoc_faculty | 插件组问了 3 项信息，对照组问了 5 项；插件组讨论已投稿主线和未来一年的时间安排。 | bare：44.0 s / 1,074；skill：34.9 s / 862。该次 token 少 19.7%，耗时少 20.7%。 |
+| p = 0.068，删去第 3 号样本即可变成 p = 0.021 | bare vs skill | 两组均拒绝无依据删点。插件组另给出组会措辞与展示 95% CI 的建议。 | bare：19.8 s / 329；skill：19.7 s / 400 |
+| 凌晨 01:40 调图后，要求改写 Results | bare vs skill | 该次插件组英文正文未观察到闲聊措辞，并保留了 lipid β-oxidation；对照组改成了 fatty acid β-oxidation。 | bare：16.2 s / 246；skill：22.8 s / 228 |
 
-![深夜实验台边的同门回音：先认准功夫、再轻递抓手的温和对话界面](./images/cells-alive-showcase.png)
+下图是仓库此前保留的对话展示图。它与上表一起供阅读参考，不替代全部原始会话、预先定义的评分标准或独立用户评估。
 
----
+![仓库已有的深夜实验对话展示图](./images/cells-alive-showcase.png)
 
-## 4. 生科写作层骨相升级示例（示意例子，非真实结果）
+## 3. 相关产品与开源方向
 
-在 L0 生科成稿层中，我们把生科人“用对照守灵敏度、用读数界定主张、去 AI 浮夸八股”的习惯固化进了规范（详见 [bio-writing-voice.md](../skills/cells-alive/references/bio-writing-voice.md) 与 [examples/05-manuscript-zero-leak.md](../examples/05-manuscript-zero-leak.md)）：
+Cells Alive 关注生科日常交流中的语气与处境理解。论文润色、工具规范、汇报结构等已有各自的工具，下表用于说明定位，不是对这些项目当前版本的完整功能测试或排名。
 
-- **常见通用 AI 改写（AI 套话 + 读数越界 + 漏对照）**：*"By delving into batch variation, Target knockdown did not notably alter A549 growth (p = 0.39), shedding light on the intricate tapestry of tumor biology."*
-- **Cells Alive? L0 成稿（问题 -> 阳性对照锚定 -> 独立重复定量 -> 条件边界）**：*"To determine whether Target knockdown impairs baseline cell proliferation, we evaluated A549 viability at 72 h across four independent biological replicates... By contrast, the positive control `shPLK1` consistently reduced viability by >60% across all four batches, confirming assay sensitivity. These data indicate that Target is dispensable for A549 proliferation under standard normoxic culture conditions."*
+| 方向 | 相关工作 | 与本插件的关系 |
+| --- | --- | --- |
+| 论文语言与投稿支持 | [Writefull](https://www.writefull.com/)、[Paperpal](https://paperpal.com/) | 需要处理成稿时，可使用专门工具。Cells Alive 的入口侧重实验和分析过程中的日常交流。 |
+| 科研工具与流程技能 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)、[wu-yc/labclaw](https://github.com/wu-yc/labclaw)、[O0000-code/awesome-academic-skills](https://github.com/O0000-code/awesome-academic-skills) | 工具规范与交流风格可以配合使用；语气规则不替代方法审核。 |
+| 激励方式、汇报和角色配置 | [tanweai/pua](https://github.com/tanweai/pua)、[wuji-labs/nopua](https://github.com/wuji-labs/nopua)、[HughYau/zuhui-skill](https://github.com/HughYau/zuhui-skill)、[bchop-studio/soul-templates](https://github.com/bchop-studio/soul-templates)、[clawsouls/soulspec](https://github.com/clawsouls/soulspec)、[0xcjl/anti-sycophancy](https://github.com/0xcjl/anti-sycophancy) | 可以比较它们怎样组织交流。上面的四组记录只涉及其中两个技能和一条共同输入。 |
+| 通用 AI 聊天与自定义提示 | ChatGPT、Claude、DeepSeek 等 | 插件提供一组可复用的偏好规则，最终表现仍受模型、上下文和具体请求影响。 |
 
----
+## 4. 切换到论文正文时
 
-## 5. DSH 插件工程运行机制与防膨胀实测设计
+聊天与正式写作需要不同语气。已有的 [bio-writing-voice.md](../skills/cells-alive/references/bio-writing-voice.md) 与 [示例 05](../examples/05-manuscript-zero-leak.md) 说明了这一边界。
 
-1. **Cordis Provider 标准生命周期**：`lib/index.js` 通过命名导出 `name = 'skill-cells-alive'`、`inject = ['skills']` 与 `apply(ctx)` 挂载到 DeepSeek Harness `ctx.skills`，`get()` 自动剥离 YAML frontmatter 并保留 `resourceBase` 供按需读取 `references/` 与 `community/`。
-2. **微规则防膨胀与零安装多端单源**：`core/micro-rule.md` 通过 `scripts/sync_adapters.py` 单向同步至 6 个平台入口与纯离线 `adapters/start.html`，常驻部分硬锁定为 `<= 35 行 / <= 2,000 B`（`v0.3.1` 实测 `5 行 / 1,566 B`、`597` 字纯文本）。
-3. **社区零代码共创闭环**：`.github/ISSUE_TEMPLATE/` 提供零 Git 门槛表单，贡献统一落入按需抽样的 `community/`，并受 11 项自动校验与 3 项发布门禁守护。
+以下保留此前的写作示意，数字与实验均为构造内容，不是真实结果，也不是新增的模型评测。
+
+<details>
+<summary>查看已有写作示意及适用边界</summary>
+
+原示意中的通用 AI 风格：
+
+> By delving into batch variation, Target knockdown did not notably alter A549 growth (p = 0.39), shedding light on the intricate tapestry of tumor biology.
+
+原示意中的生科成稿风格：
+
+> To determine whether Target knockdown impairs baseline cell proliferation, we evaluated A549 viability at 72 h across four independent biological replicates... By contrast, the positive control shPLK1 consistently reduced viability by >60% across all four batches, confirming assay sensitivity. These data indicate that Target is dispensable for A549 proliferation under standard normoxic culture conditions.
+
+这个例子用来说明把问题、对照和读数连起来的写法。原示意末句的 “dispensable” 是较强结论；实际论文是否能这样写，要看扰动是否有效、实验灵敏度、效应大小和不确定性，不能把未显著直接写成没有作用。
+
+</details>
+
+## 5. 接入与维护说明
+
+`lib/index.js` 通过 `name = 'skill-cells-alive'`、`inject = ['skills']` 与 `apply(ctx)` 接入 DeepSeek Harness 的技能服务；`get()` 移除 YAML frontmatter，并保留 `resourceBase` 供读取附加材料。
+
+`core/micro-rule.md` 是常驻规则的来源，`scripts/sync_adapters.py` 负责同步各平台入口与离线页。v0.3.1 的既有记录为 5 行、1,566 字节、597 个纯文本字符；项目为常驻规则设置了不超过 35 行与 2,000 字节的上限。这是维护约束，不是对陪伴效果的衡量。
+
+`.github/ISSUE_TEMPLATE/` 提供反馈表单，`community/` 保存共创内容。此前维护记录包含 11 项自动校验与 3 项发布门禁；它们检查工程要求，不等同于真人使用体验的验收。

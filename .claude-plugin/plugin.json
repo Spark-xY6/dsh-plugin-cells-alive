@@ -1,7 +1,7 @@
 {
   "name": "cells-alive",
-  "version": "0.3.1",
-  "description": "First we check the cells. Then we check on you. A human-centered life-science companion combining warm lab-savvy peer holding, statistical guardrails, and authentic L0 biological manuscript craft with 0% casual leakage.",
+  "version": "0.3.2",
+  "description": "An AI companion for everyday life-science conversations: lab setbacks, small discoveries and practical research help. Keeps scientific claims grounded and manuscript prose professional.",
   "author": {
     "name": "cells-alive contributors"
   },

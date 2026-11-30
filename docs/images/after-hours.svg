@@ -1,0 +1,15 @@
+<svg id="after-hours-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" fill="none" role="img" aria-labelledby="art-title art-desc">
+      <title id="art-title">实验室的一盏晚灯</title><desc id="art-desc">绿色台灯照着实验记录本，旁边是移液器、试管架和一张空着的椅子。</desc>
+      <path d="M37 112C38 52 140 17 243 37c124-25 220 34 236 112 22 106-60 201-179 215C152 384 13 307 37 112Z" fill="#e5e5d5"/>
+      <path d="M338 45h94v141h-94z" fill="#c7d1bf"/><path d="M338 45h94v141h-94zM385 45v141m-47-70h94" stroke="#9aaa94" stroke-width="2"/><path d="M350 58h23v46h-23zM397 58h23v46h-23z" fill="#dce2cd"/>
+      <path d="M112 104h77v73h-77z" fill="#f3e9cf" transform="rotate(-7 112 104)"/><path d="m124 116 40-5m-39 15 44-5m-42 15 28-3" stroke="#b5ad96" stroke-width="2" stroke-linecap="round"/><path d="m128 95 34-4 2 13-34 4z" fill="#c2c7ae"/>
+      <path d="m246 160 97 118H175z" fill="#f3d99f" fill-opacity=".64"/>
+      <path d="M54 274c112-6 258-8 408-1l-6 24H60z" fill="#bb9a72"/><path d="m63 295 6 69m377-69-7 72" stroke="#7c826a" stroke-width="8" stroke-linecap="round"/><path d="M72 275h371" stroke="#8a775e" stroke-width="2" stroke-linecap="round"/>
+      <path d="m277 271 50-5 25 9-62 3z" fill="#49685b"/><path d="m317 266-21-61 27-42-57-39" stroke="#3b5c4d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="298" cy="204" r="6" fill="#c2b77f" stroke="#3b5c4d" stroke-width="2"/>
+      <path d="M261 112c-23 2-42 22-43 44l58 15c12-24 7-48-15-59Z" fill="#4c705a"/><path d="m217 155 60 16" stroke="#324d3e" stroke-width="4" stroke-linecap="round"/><path d="m222 159 49 13" stroke="#f1ce86" stroke-width="2"/>
+      <path d="m156 258 61-14 70 17-63 17z" fill="#fdf8e8" stroke="#b2ac94" stroke-width="1.5"/><path d="m217 244 7 34m-56-18 36-7m-30 13 35-7m19-6 43 10m-40-3 28 7" stroke="#b9b59f" stroke-width="1.4" stroke-linecap="round"/><path d="m201 247 43-14" stroke="#a96c43" stroke-width="3" stroke-linecap="round"/>
+      <path d="M88 249h49v23H88z" fill="#b3c1a5"/><path d="M88 249h49v7H88z" fill="#829b7b"/><path d="M98 233v20m10-24v24m10-18v18m10-21v21" stroke="#f5f5e6" stroke-width="6" stroke-linecap="round"/><path d="M97 230h3m7-4h3m7 6h3m7-2h3" stroke="#c19b65" stroke-width="4" stroke-linecap="round"/>
+      <path d="M365 243h44v29h-44z" fill="#a7b39a"/><path d="m373 241 1-45m11 45 3-58m9 58 4-48" stroke="#647d6a" stroke-width="7" stroke-linecap="round"/><path d="m374 196 1-10m13-3 1-8m12 18 1-10" stroke="#e8dec2" stroke-width="5" stroke-linecap="round"/><path d="m374 238 1-20m11 22 1-27m11 24 1-21" stroke="#d8c5a0" stroke-width="3"/>
+      <path d="M221 329c-7-19-6-35 11-40 18-5 50-5 66 1 14 6 14 25 5 38" fill="#c5a17f" stroke="#8d7860" stroke-width="2"/><path d="M220 327c28-8 58-7 85 1l-3 14c-27 7-51 6-78 0z" fill="#b48965"/><path d="m232 344-5 35m64-35 7 35" stroke="#5f705b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M55 365c40 10 89 11 117 4m178 3c39 2 72 1 96-5" stroke="#c6ccba" stroke-width="2" stroke-linecap="round"/>
+    </svg>

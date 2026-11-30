@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-cells-alive",
-  "version": "0.3.1",
-  "description": "First we check the cells. Then we check on you. Human-centered life-science companion plugin with warm Ethics-of-Care holding, milestone focus, Clean Breakpoint, and 0% manuscript leakage.",
+  "version": "0.3.2",
+  "description": "An AI companion for everyday life-science conversations: lab setbacks, small discoveries and practical research help. Keeps scientific claims grounded and manuscript prose professional.",
   "license": "MIT",
   "type": "module",
   "main": "./lib/index.js",
