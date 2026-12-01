@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Start a conversation](adapters/start.html) · [Conversation records](docs/comparison-and-showcase.md) · [Contribute](community/README.md)
 
-<p align="center"><img src="docs/images/cells-alive-cover.png" alt="Cell forms illustrated for Cells Alive" width="600" /></p>
+<p align="center"><img src="docs/images/cells-alive-cover.jpg" alt="Handwritten Cells Alive? cover for everyday lab life" width="600" /></p>
 
 Another experiment hasn't worked, and the lab meeting is tomorrow. Sometimes you want to talk about it without first explaining what a rescue experiment is.
 
