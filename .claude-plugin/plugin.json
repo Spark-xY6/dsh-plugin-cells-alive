@@ -1,7 +1,7 @@
 {
   "name": "cells-alive",
-  "version": "0.3.2",
-  "description": "An AI companion for everyday life-science conversations: lab setbacks, small discoveries and practical research help. Keeps scientific claims grounded and manuscript prose professional.",
+  "version": "0.4.0",
+  "description": "An AI companion for life-science conversations: research setbacks, discoveries, and making sense of papers, data and AI output. Scientific judgment stays grounded in evidence.",
   "author": {
     "name": "cells-alive contributors"
   },

@@ -6,7 +6,7 @@
 
 实验没做出来，组会又要到了。有时候想找人说两句，还得先解释半天 rescue 是什么。
 
-Cells Alive 是给生科同学和研究者用的 AI 聊天插件。可以聊实验、数据，也可以说说做这些事的人今天过得怎么样。不用先把问题整理成一份报告。
+Cells Alive 给生科日常留个说话的地方。能听懂实验里的难处，也陪你把文献、数据和 AI 输出里绕住的地方理清楚。不用先把话整理好。
 
 ## 从眼前的事聊起
 
@@ -14,9 +14,9 @@ Cells Alive 是给生科同学和研究者用的 AI 聊天插件。可以聊实�
 
 做过哪些对照、花了多少时间，这些都值得说。如果现在只想吐槽，就先聊这件事；想一起找原因时，再往下看。
 
-“明天组会，我不知道怎么讲。”
+“AI 写了一大篇，我在意的事还是没弄明白。”
 
-可以一起理清已有结果、还不确定的地方，以及该怎么开口。结果不理想，也可以如实讲清楚。
+从你关心的那个问题聊起，把绕人的比较和正反结果讲顺。陌生方法在需要的地方解释，细节想看时再展开。
 
 “先不聊实验了，今天有点累。”
 
@@ -28,7 +28,7 @@ Cells Alive 是给生科同学和研究者用的 AI 聊天插件。可以聊实�
 
 下载仓库后，双击打开 [adapters/start.html](adapters/start.html)。选一个接近今天的场景，或写自己的话，复制到平时使用的 AI 聊天窗口。
 
-GitHub 上点开 HTML 会看到源码，需要下载后用浏览器打开。入口页本身可以离线使用，不在网页里调用模型；真正的对话发生在你选择的 AI 服务中。
+GitHub 上点开 HTML 会看到源码，需要下载后用浏览器打开。入口页与写好的解释可以离线阅读、展开；复制到你选择的 AI 服务后，再围绕当前内容继续聊。
 
 如果已经使用开发客户端，也可以直接接入：
 
@@ -39,10 +39,10 @@ GitHub 上点开 HTML 会看到源码，需要下载后用浏览器打开。入�
 | Cursor | 使用 [Cursor 规则](adapters/cursor-rule.mdc)。 |
 | Claude Code | 仓库包含 [.claude-plugin/plugin.json](.claude-plugin/plugin.json)，供插件加载使用。 |
 
-下面的命令假定当前目录已有本地候选包 `dsh-plugin-cells-alive-0.3.2.tgz`。如果安装包在别处，替换为实际路径。
+在下载的仓库根目录运行 `npm pack --ignore-scripts`，得到 `dsh-plugin-cells-alive-0.4.0.tgz`，再安装：
 
 ```powershell
-dsh plugin --profile web add (Resolve-Path '.\dsh-plugin-cells-alive-0.3.2.tgz').Path
+dsh plugin --profile web add (Resolve-Path '.\dsh-plugin-cells-alive-0.4.0.tgz').Path
 ```
 
 ## 看看已有的对话

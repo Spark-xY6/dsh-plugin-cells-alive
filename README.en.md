@@ -6,7 +6,7 @@
 
 Another experiment hasn't worked, and the lab meeting is tomorrow. Sometimes you want to talk about it without first explaining what a rescue experiment is.
 
-Cells Alive is an AI chat plugin for people in the life sciences. You can talk about your cells, your data, or how the day has been for the person doing the work. You don't need to turn it into a neatly framed research question first.
+Cells Alive makes room for everyday life-science conversations. It understands the strain of research and helps you make sense of papers, data and AI output. You don't need a neatly framed question to begin.
 
 ## Start with what's on your mind
 
@@ -14,9 +14,9 @@ Cells Alive is an AI chat plugin for people in the life sciences. You can talk a
 
 The controls you ran and the time you spent are part of the story. You can vent for a while, or work through possible explanations when you want to.
 
-“I don't know what to say at tomorrow's meeting.”
+“The AI wrote pages, but I still don't understand the part I care about.”
 
-Work through what the results show, what is still uncertain, and how to explain it. An inconclusive result can still be reported clearly.
+Start with that question. Work through the comparisons and mixed findings, explain unfamiliar methods where they come up, and open the details when you want them.
 
 “Can we leave the experiment for now? I'm tired.”
 
@@ -28,7 +28,7 @@ This is still AI. Scientific decisions need your actual evidence. Manuscript tex
 
 Download the repository and open [adapters/start.html](adapters/start.html) in your browser. Pick a situation that feels familiar, or write your own message, then copy it into the AI chat service you normally use.
 
-GitHub displays an HTML file as source code; download it before opening it in a browser. The starter page works offline and does not call a model. The conversation takes place in the AI service you choose.
+GitHub displays an HTML file as source code; download it before opening it in a browser. The starter page and its written explanations work offline. Copy the current question into your chosen AI service to continue the conversation.
 
 If you use a development client, these entry points are also available:
 
@@ -39,10 +39,10 @@ If you use a development client, these entry points are also available:
 | Cursor | Use the [Cursor rule](adapters/cursor-rule.mdc). |
 | Claude Code | The repository includes [.claude-plugin/plugin.json](.claude-plugin/plugin.json) for plugin loading. |
 
-This command assumes the local candidate package `dsh-plugin-cells-alive-0.3.2.tgz` is in the current directory. Replace the path if your package is elsewhere.
+Run `npm pack --ignore-scripts` in the downloaded repository to create `dsh-plugin-cells-alive-0.4.0.tgz`, then install it:
 
 ```powershell
-dsh plugin --profile web add (Resolve-Path '.\dsh-plugin-cells-alive-0.3.2.tgz').Path
+dsh plugin --profile web add (Resolve-Path '.\dsh-plugin-cells-alive-0.4.0.tgz').Path
 ```
 
 ## Read a few conversations
