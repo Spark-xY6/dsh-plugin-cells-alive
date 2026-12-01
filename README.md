@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [开始聊聊](adapters/start.html) · [对话记录](docs/comparison-and-showcase.md) · [一起改进](community/README.md)
 
-![晚间实验台旁的一盏灯](docs/images/after-hours.svg)
+<p align="center"><img src="docs/images/cells-alive-cover.png" alt="Cells Alive 的细胞形态封面插画" width="600" /></p>
 
 实验没做出来，组会又要到了。有时候想找人说两句，还得先解释半天 rescue 是什么。
 
