@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import json
 import os
 import re
@@ -63,6 +65,43 @@ EXTERNAL_ASSET_RE = re.compile(
     r"""(?:\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\b|\bnavigator\.sendBeacon\b|\bimport\s*\(|\bdocument\.cookie\b|\bindexedDB\b)""",
     re.IGNORECASE,
 )
+
+IMG_TAG_RE = re.compile(r'''<img\b((?:[^"'<>]|"[^"]*"|'[^']*')*)>''', re.IGNORECASE)
+HTML_ATTRIBUTE_RE = re.compile(
+    r'''([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?'''
+)
+RASTER_DATA_RE = re.compile(
+    r"data:image/(png|jpeg|gif|webp);base64,([A-Za-z0-9+/]+={0,2})", re.IGNORECASE
+)
+
+
+def find_external_assets(html_text: str) -> list[str]:
+    """Accept embedded raster img sources without exempting other dependencies."""
+    def mask_source(attribute: re.Match[str]) -> str:
+        if attribute.group(1).lower() != "src":
+            return attribute.group(0)
+        value = next((v for v in attribute.groups()[1:] if v is not None), "")
+        data_match = RASTER_DATA_RE.fullmatch(value)
+        if not data_match:
+            return attribute.group(0)
+        try:
+            payload = base64.b64decode(data_match.group(2), validate=True)
+        except (ValueError, binascii.Error):
+            return attribute.group(0)
+        signature_matches = {
+            "png": payload.startswith(b"\x89PNG\r\n\x1a\n"),
+            "jpeg": payload.startswith(b"\xff\xd8\xff"),
+            "gif": payload.startswith((b"GIF87a", b"GIF89a")),
+            "webp": len(payload) >= 12 and payload[:4] == b"RIFF" and payload[8:12] == b"WEBP",
+        }
+        return 'src="#"' if signature_matches[data_match.group(1).lower()] else attribute.group(0)
+
+    # Other attributes and tags remain visible to the existing checks.
+    masked_html = IMG_TAG_RE.sub(
+        lambda tag: "<img" + HTML_ATTRIBUTE_RE.sub(mask_source, tag.group(1)) + ">", html_text
+    )
+    return EXTERNAL_ASSET_RE.findall(masked_html)
+
 
 SVG_ALLOWED_XMLNS_RE = re.compile(
     r"""xmlns(?::(?:svg|xlink))?\s*=\s*["']http://www\.w3\.org/(?:2000/svg|1999/xlink)["']""",
@@ -407,7 +446,7 @@ def do_check() -> int:
             fail(f"Check 8: {rel_html} encoding error: {exc}")
             continue
         html_issues: list[str] = []
-        ext_hits = EXTERNAL_ASSET_RE.findall(html_text)
+        ext_hits = find_external_assets(html_text)
         if ext_hits:
             html_issues.append(f"external/network dependencies {ext_hits}")
         for svg_m in re.finditer(r"<svg\b[^>]*>.*?</svg>", html_text, re.IGNORECASE | re.DOTALL):

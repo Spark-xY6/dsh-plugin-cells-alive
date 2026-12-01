@@ -7,6 +7,7 @@ import json
 import os
 import pathlib
 import re
+import runpy
 import subprocess
 import sys
 
@@ -129,11 +130,39 @@ def gate_3_config_and_showcase() -> None:
     )
 
 
+def gate_4_embedded_image_dependencies() -> None:
+    find_external_assets = runpy.run_path(str(SYNC_SCRIPT))["find_external_assets"]
+    # Actual 1x1 PNG fixture; no image library or network is needed by this gate.
+    png = (
+        "data:image/png;base64,"
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1sAAAAASUVORK5CYII="
+    )
+    for html in (f'<img src="{png}" alt="cover">', f"<IMG alt='cover' SRC='{png}'>"):
+        assert not find_external_assets(html), "Self-contained PNG was rejected"
+    blocked = {
+        "network image": '<img src="https://example.invalid/cover.png">',
+        "relative image": '<img src="cover.png">',
+        "extra network source": f'<img src="{png}" srcset="https://example.invalid/cover.png 2x">',
+        "script data source": f'<script src="{png}"></script>',
+        "SVG data source": '<img src="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=">',
+        "HTML data source": '<img src="data:text/html;base64,PHNjcmlwdD4=">',
+        "invalid base64": '<img src="data:image/png;base64,broken!">',
+        "wrong image signature": '<img src="data:image/png;base64,PHN2Zz48L3N2Zz4=">',
+        "MIME mismatch": f'<img src="{png.replace("image/png", "image/jpeg")}">',
+        "embedded source beside network script": f'<img src="{png}"><script src="https://example.invalid/app.js"></script>',
+        "CSS network dependency": f'<img src="{png}" style="background:url(https://example.invalid/a.png)">',
+    }
+    for label, html in blocked.items():
+        assert find_external_assets(html), f"Dependency check missed {label}"
+    print(f"GATE-4 PASS: embedded PNG accepted; {len(blocked)} external or invalid sources rejected")
+
+
 def main() -> int:
     gate_1_sync_checks()
     gate_2_deid_and_hygiene()
     gate_3_config_and_showcase()
-    print("ALL 3 RELEASE GATES PASSED.")
+    gate_4_embedded_image_dependencies()
+    print("ALL 4 RELEASE GATES PASSED.")
     return 0
 
 
