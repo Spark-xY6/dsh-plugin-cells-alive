@@ -9,34 +9,31 @@
     :root { color-scheme: light; }
     * { box-sizing: border-box; }
     body { margin: 0; background: #f4f0e8; color: #293b36; font: 17px/1.85 "Microsoft YaHei", "PingFang SC", sans-serif; }
-    main { max-width: 760px; margin: 0 auto; padding: 42px 48px 56px; background: #fffdf8; overflow-wrap: anywhere; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 40px 36px; background: #fffdf8; overflow-wrap: anywhere; }
     nav, .eyebrow, .note { font-size: 14px; }
-    nav { margin-bottom: 38px; }
+    nav { margin-top: 24px; color: #52665c; }
     a { color: #315c4b; text-underline-offset: 4px; }
     a:focus-visible, summary:focus-visible { outline: 2px solid #315c4b; outline-offset: 5px; }
     .eyebrow { margin: 0 0 10px; color: #52665c; }
-    h1 { margin: 0 0 22px; font-size: 30px; line-height: 1.5; font-weight: 600; }
-    h2 { margin: 32px 0 10px; font-size: 16px; font-weight: 600; color: #52665c; }
+    h1 { margin: 0 0 14px; font-size: 30px; line-height: 1.5; font-weight: 600; }
+    h2 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; color: #52665c; }
     p { margin: 12px 0; }
-    .note { padding: 12px 16px; border-left: 3px solid #7d947e; background: #edf0e7; }
+    .note { color: #52665c; }
     blockquote { margin: 0; padding: 0 0 0 18px; border-left: 2px solid #c7cebf; }
     .response { margin-bottom: 24px; }
     details { padding: 15px 0; border-top: 1px solid #d6d8ce; }
     details:last-of-type { border-bottom: 1px solid #d6d8ce; }
     summary { cursor: pointer; color: #315c4b; }
     details p { margin: 16px 0 4px; }
-    .closing { margin-top: 30px; color: #52665c; }
     @media (max-width: 600px) {
       body { font-size: 16px; }
-      main { padding: 25px 22px 40px; }
-      nav { margin-bottom: 30px; }
+      main { padding: 22px 20px 30px; }
       h1 { font-size: 25px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <nav aria-label="页面导航"><a href="../README.md">返回首页</a> · <a href="comparison-and-showcase.html">更多对话记录</a></nav>
     <header>
       <p class="eyebrow">一起读懂眼前这一处</p>
       <h1>报告说变好了，为什么另一页又不确定？</h1>
@@ -55,15 +52,15 @@
       <p class="response">这两处看的阶段不同。加上指标后，在建模用过的数据上，模型算出的结果更接近实际观测。再换到没参加训练的供者，在同一位留出供者的样本上比较加指标前后两个模型；这一步的额外预测收益还不明确。你关心的是换到新供者，多加这个指标值不值得，对应的正是第二个比较。</p>
       <details>
         <summary>留出供者，是怎么比的？</summary>
-        <p>下面是一个规范实施的示意，甲、乙、丙、丁这四名供者仅用于演示。</p>
+        <p>以甲、乙、丙、丁四名供者为例。</p>
         <p>比如这一轮用甲、乙、丙的数据建模，把丁留到最后测试。挑特征、调参数也只用甲乙丙；两种模型都在同一位丁的样本上评估，再比较预测表现。轮到下一位供者时，重新做这一轮训练与测试。</p>
       </details>
       <details>
         <summary>增益区间跨过零，是什么意思？</summary>
         <p>增益是加上指标后，比原模型多出的预测表现，按此处约定越大越好。零表示两者相同。区间跨过零时，提高和下降两种方向都留在估计范围里，所以这次评估还没把额外收益的方向分清。</p>
       </details>
-      <p class="closing">训练拟合更好；新供者中的额外预测收益仍待确认。</p>
     </section>
+    <nav aria-label="页面链接">页面链接（联网）：<a href="https://github.com/Spark-xY6/dsh-plugin-cells-alive/blob/main/README.md">项目首页</a> · <a href="https://github.com/Spark-xY6/dsh-plugin-cells-alive/blob/main/docs/comparison-and-showcase.md">更多对话记录</a></nav>
   </main>
 </body>
 </html>
