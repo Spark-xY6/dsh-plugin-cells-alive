@@ -18,6 +18,19 @@ The controls you ran and the time you spent are part of the story. You can vent 
 
 Start with that question. Work through the comparisons and mixed findings, explain unfamiliar methods where they come up, and open the details when you want them.
 
+<details>
+<summary>See an example of reading through one confusing result</summary>
+
+Prewritten interaction example · Constructed material, not an observed model response
+
+“Adding a marker improved the fit, but the prediction-gain interval on held-out donors crosses zero. Does the extra marker help with a new donor?”
+
+Cells Alive: These comparisons concern different stages. With the marker added, the model's results are closer to the observations in the data used to fit it. Next, the two models—with and without the marker—are compared on the same held-out donor's samples. That extra predictive benefit is still unclear. Your question about whether the marker helps with a new donor is what the second comparison addresses.
+
+[Read the full example with expandable explanations](docs/reading-showcase.md) (Chinese).
+
+</details>
+
 “Can we leave the experiment for now? I'm tired.”
 
 A conversation doesn't have to end with a task list. You can talk for a bit, pause, or come back another time.
